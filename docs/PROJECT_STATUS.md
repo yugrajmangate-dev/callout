@@ -6,7 +6,13 @@
 - 2026-12-08: GRID starter data and its license reviewed; decided not to use it (license forbids sharing derived data and ends with the hackathon).
 - 2026-12-08: game design written: docs/GAME_DESIGN.md ("Callout", a callout-reaction aim drill with a live booth leaderboard).
 
+- 2026-12-10: WebStorm 2026.3.1 installed (Homebrew, entrant's OK); shared run configurations in `.run/` (dev, test, soak, build, preview, typecheck).
+- 2026-12-10: milestones 1 to 4 built: title with animated hint, countdown, 60-second round (Hold, Flick with teammates, Clutch with doubles), scoring and score card, initials (keyboard or tap arrows, blocklist), leaderboard window (today's top 10, live score of the current player, records) over BroadcastChannel + IndexedDB, attract mode after 30 s idle, timeouts, staff keys (Ctrl+Alt), offline service worker in production builds.
+- Checks 2026-12-10: 16 tests pass (`npm test`, includes the 500-round soak test: slowest round 4.4 ms of logic); `npm run typecheck` clean; production build 31 KB game + 4 KB board. In Chrome: title, round with arrow and peek, Flick teammate, results, blocked initials refused, tap arrows, save, live board update, demo mode, and real pointer hits (scripted clicks scored 4,131 from 15 hits). No console errors.
+
 ## Next
-1. Entrant: install WebStorm now (free for non-commercial use) so the build happens in it; JetBrains codes arrive by email within 5 business days of registering.
-2. Build milestones 1 to 5 from the design doc, with the project open in WebStorm.
-3. Entrant decides: bonus prize case study (AI-powered workflow story), and synthesised versus recorded callout voice.
+1. Entrant: open WebStorm (licence screen: choose non-commercial use), open this folder, run the **dev** configuration and play; use WebStorm for commits from here on.
+2. Milestone 5 polish: sound check on the booth laptop's voices, art pass, accessibility (reduced motion, contrast), touch test on a tablet, title-to-score timing check (target about 75 s).
+3. Host the static build for judges (GitHub Pages) once the repository is public (entrant's OK).
+4. Entrant decides: bonus prize case study (AI-powered workflow story), and synthesised versus recorded callout voice.
+5. Demo video (check the length limit on the rules page) and Devpost text.

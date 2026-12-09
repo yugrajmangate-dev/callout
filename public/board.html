@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081430">
+  <title>Callout leaderboard</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="board">
+  <header>
+    <h1>CALLOUT</h1>
+    <p class="sub">Today's top 10  •  60 seconds  •  play at the booth</p>
+    <div id="clock" aria-label="Time"></div>
+  </header>
+  <main>
+    <section class="list" aria-label="Today's top 10">
+      <ol id="top"></ol>
+      <p id="empty">No scores yet today. Be the first!</p>
+    </section>
+    <aside>
+      <div class="live" id="live" aria-live="polite">
+        <h2>NOW PLAYING</h2>
+        <div id="live-score">–</div>
+        <div id="live-meta">Waiting for the next player</div>
+        <div class="bar"><div id="live-bar"></div></div>
+      </div>
+      <div class="records">
+        <h2>BEST TODAY</h2><div id="best">–</div>
+        <h2>FASTEST REACTION</h2><div id="fastest">–</div>
+        <h2>PLAYERS TODAY</h2><div id="count">0</div>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="board.js"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@ Callouts are both **heard** (short recorded or synthesised words, played offline
 ## Booth details
 - Attract mode after 30 s idle: a demo round plays itself with the top scores overlaid.
 - Score screen returns to the title after 20 s without input; no state carries over between players.
-- Staff keys (Ctrl+Shift): R resets today's board, E exports scores as CSV, M mutes.
+- Staff keys (Ctrl+Alt, which browsers do not use; Ctrl+Shift+R would hard-reload on Windows): B opens the leaderboard window, F fullscreen, M mutes, D starts the demo, E exports scores as CSV, R twice within 3 s clears today's board, H lists the keys.
 - Works fully offline after the first load (service worker); a single laptop with a second monitor is enough.
 - Privacy: only three initials and scores are stored, on the device.
 

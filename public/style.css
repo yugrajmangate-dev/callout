@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #081430; color: #fff; font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif; }
+
+/* Game */
+body.game { overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#game { display: block; position: fixed; inset: 0; }
+
+/* Leaderboard (second monitor, read from across the booth) */
+body.board { background: linear-gradient(#081430, #163768 60%, #4f86c9); min-height: 100vh; padding: 3vh 4vw; }
+.board header { display: flex; align-items: baseline; gap: 2vw; border-bottom: 2px solid rgba(255,255,255,.2); padding-bottom: 1.5vh; }
+.board h1 { font-size: 7vh; margin: 0; letter-spacing: .08em; font-weight: 900; }
+.board .sub { font-size: 2.4vh; margin: 0; opacity: .7; flex: 1; }
+#clock { font-size: 3.5vh; font-weight: 700; opacity: .8; }
+.board main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3vw; margin-top: 3vh; }
+#top { list-style: none; margin: 0; padding: 0; }
+#top li { display: grid; grid-template-columns: 7vh 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 2vw;
+  padding: 1.1vh 1.5vw; margin-bottom: 1vh; border-radius: 1.5vh; background: rgba(6,14,34,.55); }
+#top li:first-child { background: rgba(255,210,63,.18); outline: 2px solid rgba(255,210,63,.6); }
+#top li.new { animation: flash 1.2s ease-in-out 4; outline: 3px solid #7dffb0; }
+#top .rank { grid-row: span 2; font-size: 4.4vh; font-weight: 900; opacity: .75; text-align: center; }
+#top .ini { font-size: 4.6vh; font-weight: 900; letter-spacing: .12em; }
+#top .score { font-size: 4.6vh; font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
+#top .meta { grid-column: 2 / span 2; font-size: 2vh; opacity: .65; }
+#empty { font-size: 3.2vh; opacity: .75; }
+.board h2 { font-size: 2.2vh; letter-spacing: .14em; opacity: .7; margin: 2.4vh 0 .6vh; font-weight: 800; }
+.live { padding: 2vh 1.6vw; border-radius: 2vh; background: rgba(6,14,34,.55); }
+.live h2 { margin-top: 0; }
+.live.on { outline: 3px solid #ffd23f; }
+#live-score { font-size: 9vh; font-weight: 900; font-variant-numeric: tabular-nums; }
+#live-meta { font-size: 2.4vh; opacity: .8; }
+.bar { height: 1vh; margin-top: 1.5vh; background: rgba(255,255,255,.15); border-radius: 1vh; overflow: hidden; }
+#live-bar { height: 100%; width: 0; background: #ffd23f; transition: width .25s linear; }
+.records div { font-size: 4vh; font-weight: 800; }
+@keyframes flash { 50% { background: rgba(125,255,176,.25); } }
+@media (prefers-reduced-motion: reduce) { #top li.new { animation: none; } }
