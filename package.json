@@ -1,0 +1,25 @@
+{
+  "name": "callout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Callout: a 60-second booth game that trains reacting to teammate callouts, with a live offline leaderboard on a second monitor",
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --preview",
+    "test": "tsx --test test/*.test.ts",
+    "soak": "tsx --test test/soak.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
