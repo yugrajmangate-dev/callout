@@ -4,6 +4,8 @@
 
 Built for Cloud9 × JetBrains "Sky's The Limit", Category 3 (Event Mini Game), in WebStorm.
 
+**Play it:** https://yugrajmangate-dev.github.io/callout/ (leaderboard: https://yugrajmangate-dev.github.io/callout/board.html)
+
 ## How to play
 - Mouse or touch only. Point and click (or tap) the **red diamond** at the spot that was called.
 - **Teal circles are teammates.** Don't shoot them.
