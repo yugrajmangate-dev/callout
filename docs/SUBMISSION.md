@@ -29,7 +29,7 @@ At an esports booth people queue for a minute of fun, and pro players win rounds
 - TypeScript, Canvas 2D and the Web Audio API; voices from the browser's built-in speech synthesis. No game engine, no image or audio files: all art is drawn from shapes and all sounds are synthesised.
 - Game rules in a DOM-free `Round` state machine fed the clock and clicks, with a seeded random generator, so any round can be replayed in a test. A bot plays attract mode and the soak test through the same API as a player.
 - Fixed-size pools for sparks and floating text, so a full day of play creates no garbage build-up.
-- Developed in WebStorm with shared run configurations (dev, test, soak, build, preview, typecheck) checked into the repository; esbuild for bundling; tests with Node's test runner.
+- Set up as a WebStorm project, with shared run configurations (dev, test, soak, build, preview, typecheck) checked into the repository; esbuild for bundling; tests with Node's test runner.
 - 16 tests, including a soak test of 500 bot rounds back to back that checks every round ends on time, nothing piles up and a round's logic runs in milliseconds. Every push runs the tests and publishes to GitHub Pages.
 
 ## Challenges we ran into
@@ -48,3 +48,10 @@ A QR code on the score card to share a result, agent-style map layouts, a team m
 
 ## Original work
 All art and sound are made in code. No third-party assets, logos or game content, and no GRID data (its license does not allow a public booth game to share derived data).
+
+## Additional info answers (filled 2026-12-10)
+Submitter Individual, India, Category 3, new project, repository and live demo URLs, testing instructions and methodology write-up are in the draft.
+
+Left for the entrant (their own experience and declarations):
+- "Explain how your project meets the main technology requirement" and "Which JetBrains tools did you use?": judges score how thoroughly JetBrains tools were used. Before answering, actually work in WebStorm: run **dev**, **test** and **soak** from the run configurations, debug a function with a breakpoint, commit from the IDE's Git tool. Optionally use Junie (JetBrains' AI agent, inside WebStorm) for a milestone 5 polish task, which would also allow a truthful "Yes" to the Junie question. Then describe what you did. If WebStorm becomes the main tool, the story line "Set up as a WebStorm project" can say "Developed in WebStorm".
+- Junie and Air questions, the AI-tools question (answer truthfully), the two survey questions, bonus prize (needs a write-up about using JetBrains tools), three eligibility ticks.
