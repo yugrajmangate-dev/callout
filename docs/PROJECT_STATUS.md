@@ -18,3 +18,4 @@
 5. Demo video (check the length limit on the rules page) and Devpost text.
 
 - 2026-12-10: public repo https://github.com/yugrajmangate-dev/callout (MIT); GitHub Pages deploy (tests run first) live at https://yugrajmangate-dev.github.io/callout/. Devpost draft "Callout" filled (story, tags, live and repo links; additional info: Category 3, new, URLs, testing steps, methodology). Not submitted. Open answers listed in docs/SUBMISSION.md.
+- 2026-12-10: Devpost thumbnail (3:2 cover) and gallery (cover, mid-round gameplay from the demo round) uploaded and saved; images in docs/media, gameplay screenshot in the README. Video script in docs/VIDEO_SCRIPT.md (about 2:55, includes the WebStorm part). Tests: 16 pass.
