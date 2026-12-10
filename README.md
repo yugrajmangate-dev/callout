@@ -6,6 +6,8 @@ Built for Cloud9 × JetBrains "Sky's The Limit", Category 3 (Event Mini Game), i
 
 **Play it:** https://yugrajmangate-dev.github.io/callout/ (leaderboard: https://yugrajmangate-dev.github.io/callout/board.html)
 
+![A Callout round: the call "TOP" with the enemy peeking at the top spot](docs/media/gameplay.jpg)
+
 ## How to play
 - Mouse or touch only. Point and click (or tap) the **red diamond** at the spot that was called.
 - **Teal circles are teammates.** Don't shoot them.
