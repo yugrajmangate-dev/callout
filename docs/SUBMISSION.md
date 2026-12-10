@@ -33,7 +33,7 @@ At an esports booth people queue for a minute of fun, and pro players win rounds
 - 16 tests, including a soak test of 500 bot rounds back to back that checks every round ends on time, nothing piles up and a round's logic runs in milliseconds. Every push runs the tests and publishes to GitHub Pages.
 
 ## Challenges we ran into
-- Fairness at speed: peeks, decoys and double enemies had to feel fast but never impossible, so timings per phase were tuned against the bot's reaction range.
+- Fairness at speed: peeks, decoys and double enemies had to feel fast but never impossible, so each phase has its own peek and gap timings, checked with the bot in the soak test.
 - Two windows, no server: keeping the live board in sync and recovering when the game window is closed (the board goes idle after 3 s without updates).
 - Pointer accuracy on scaled and high-DPI screens: hit tests use the canvas's on-screen box, so touch and mouse land exactly where the player taps.
 
