@@ -16,3 +16,5 @@
 3. Host the static build for judges (GitHub Pages) once the repository is public (entrant's OK).
 4. Entrant decides: bonus prize case study (AI-powered workflow story), and synthesised versus recorded callout voice.
 5. Demo video (check the length limit on the rules page) and Devpost text.
+
+- 2026-12-10: public repo https://github.com/yugrajmangate-dev/callout (MIT); GitHub Pages deploy (tests run first) live at https://yugrajmangate-dev.github.io/callout/. Devpost draft "Callout" filled (story, tags, live and repo links; additional info: Category 3, new, URLs, testing steps, methodology). Not submitted. Open answers listed in docs/SUBMISSION.md.
