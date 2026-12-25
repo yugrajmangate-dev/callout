@@ -3,6 +3,7 @@
 import { SPOTS, type SpotId } from './game/config.ts';
 import type { Layout, Point } from './game/layout.ts';
 import type { TargetKind } from './game/round.ts';
+import { blink } from './motion.ts';
 
 export const COLORS = {
   skyTop: '#081430',
@@ -100,9 +101,8 @@ export function drawPlatform(g: CanvasRenderingContext2D, p: Point, r: number): 
 
 /** Glow around a spot that is part of the current call. */
 export function drawLit(g: CanvasRenderingContext2D, p: Point, r: number, now: number): void {
-  const pulse = 0.55 + 0.45 * Math.sin(now / 120);
   g.strokeStyle = COLORS.lit;
-  g.globalAlpha = 0.35 + 0.4 * pulse;
+  g.globalAlpha = blink(now, 120, 0.35 + 0.4 * 0.1, 0.75);
   g.lineWidth = 4;
   g.beginPath();
   g.ellipse(p.x, p.y + r * 0.5, r * 1.75, r * 0.55, 0, 0, Math.PI * 2);

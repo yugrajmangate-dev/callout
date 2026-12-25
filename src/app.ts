@@ -12,6 +12,7 @@ import type { Channel } from './board/channel.ts';
 import type { Sound } from './sound.ts';
 import { Effects, RETREAT_MS } from './effects.ts';
 import * as D from './draw.ts';
+import { blink } from './motion.ts';
 
 type Screen = 'title' | 'countdown' | 'play' | 'results' | 'saved' | 'attract';
 
@@ -585,7 +586,7 @@ export class App {
 
     D.text(g, 'CALLOUT', w / 2, h * 0.39, base * 0.14, { weight: 900 });
     D.text(g, 'Hear the call. Snap to it. Click the enemy.', w / 2, h * 0.48, base * 0.036, { weight: 600 });
-    g.globalAlpha = 0.55 + 0.45 * Math.sin(now / 260);
+    g.globalAlpha = blink(now, 260, 0.1);
     D.text(g, 'CLICK OR TAP TO PLAY', w / 2, h * 0.565, base * 0.04, { color: D.COLORS.lit, weight: 800 });
     g.globalAlpha = 1;
     D.text(g, '60 seconds  •  mouse or touch  •  red = enemy, teal = teammate', w / 2, h * 0.62, base * 0.024, { color: D.COLORS.dim, weight: 500 });
@@ -603,7 +604,7 @@ export class App {
     const x = (w - pw) / 2;
     const y = h * 0.52 - ph / 2;
     D.panel(g, x, y, pw, ph);
-    g.globalAlpha = 0.55 + 0.45 * Math.sin(now / 260);
+    g.globalAlpha = blink(now, 260, 0.1);
     D.text(g, 'DEMO  •  CLICK TO PLAY', w / 2, y + base * 0.05, base * 0.032, { color: D.COLORS.lit, weight: 800 });
     g.globalAlpha = 1;
     if (top.length === 0) D.text(g, 'Be the first on the board today', w / 2, y + base * 0.11, base * 0.026, { color: D.COLORS.dim });

@@ -4,6 +4,7 @@
 import type { SpotId } from './game/config.ts';
 import type { TargetKind } from './game/round.ts';
 import { FONT } from './draw.ts';
+import { motion } from './motion.ts';
 
 interface Floater {
   active: boolean;
@@ -25,6 +26,8 @@ interface Spark {
   born: number;
   life: number;
   color: string;
+  /** Downward pull; 0 when motion is reduced. */
+  fall: number;
 }
 
 export interface Retreat {
@@ -51,7 +54,7 @@ function slot<T extends { active: boolean; born?: number; at?: number }>(items: 
 
 export class Effects {
   private readonly floaters = pool<Floater>(24, () => ({ active: false, x: 0, y: 0, text: '', color: '', size: 0, born: 0, life: 0 }));
-  private readonly sparks = pool<Spark>(160, () => ({ active: false, x: 0, y: 0, vx: 0, vy: 0, born: 0, life: 0, color: '' }));
+  private readonly sparks = pool<Spark>(160, () => ({ active: false, x: 0, y: 0, vx: 0, vy: 0, born: 0, life: 0, color: '', fall: 0 }));
   readonly retreats = pool<Retreat>(8, () => ({ active: false, spot: 'left', kind: 'enemy', at: 0 }));
 
   floater(text: string, x: number, y: number, color: string, size: number, now: number, life = 800): void {
@@ -59,11 +62,16 @@ export class Effects {
   }
 
   burst(x: number, y: number, color: string, now: number, count = 16): void {
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-      const speed = 0.18 + Math.random() * 0.28;
+    // Reduced motion: a few sparks that fade where they are, so a hit is still visible.
+    const still = motion.reduced;
+    const n = still ? Math.min(count, 4) : count;
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i) / n + (still ? 0 : Math.random() * 0.4);
+      const speed = still ? 0 : 0.18 + Math.random() * 0.28;
+      const offset = still ? 10 : 0;
       Object.assign(slot(this.sparks), {
-        active: true, x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, born: now, life: 380 + Math.random() * 200, color,
+        active: true, x: x + Math.cos(angle) * offset, y: y + Math.sin(angle) * offset,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, born: now, life: 380 + Math.random() * 200, color, fall: still ? 0 : 0.0004,
       });
     }
   }
@@ -94,7 +102,7 @@ export class Effects {
       const k = 1 - age / s.life;
       g.globalAlpha = k;
       g.fillStyle = s.color;
-      g.fillRect(s.x + s.vx * age - 3, s.y + s.vy * age + 0.0004 * age * age - 3, 6 * k + 2, 6 * k + 2);
+      g.fillRect(s.x + s.vx * age - 3, s.y + s.vy * age + s.fall * age * age - 3, 6 * k + 2, 6 * k + 2);
     }
     g.globalAlpha = 1;
     g.textAlign = 'center';
@@ -107,12 +115,13 @@ export class Effects {
         continue;
       }
       const k = age / f.life;
+      const rise = motion.reduced ? 0 : k * 40;
       g.globalAlpha = 1 - k * k;
       g.font = `800 ${Math.round(f.size)}px ${FONT}`;
       g.fillStyle = 'rgba(0,0,0,0.5)';
-      g.fillText(f.text, f.x + 2, f.y - k * 40 + 2);
+      g.fillText(f.text, f.x + 2, f.y - rise + 2);
       g.fillStyle = f.color;
-      g.fillText(f.text, f.x, f.y - k * 40);
+      g.fillText(f.text, f.x, f.y - rise);
     }
     g.globalAlpha = 1;
   }
