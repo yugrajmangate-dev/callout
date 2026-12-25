@@ -24,13 +24,14 @@ At an esports booth people queue for a minute of fun, and pro players win rounds
 - Unattended use: attract mode plays a demo round after 30 s idle, the score screen returns to the title after 20 s, and every round starts fresh.
 - Staff keys (Ctrl+Alt): open the board, fullscreen, mute, demo, export CSV, clear today (press twice), help.
 - No tutorial needed: the title screen shows a 4-second animated hint.
+- Players who turn on "reduce motion" in their system get the same game without flying sparks, rising text or blinking.
 
 ## How we built it
 - TypeScript, Canvas 2D and the Web Audio API; voices from the browser's built-in speech synthesis. No game engine, no image or audio files: all art is drawn from shapes and all sounds are synthesised.
 - Game rules in a DOM-free `Round` state machine fed the clock and clicks, with a seeded random generator, so any round can be replayed in a test. A bot plays attract mode and the soak test through the same API as a player.
 - Fixed-size pools for sparks and floating text, so a full day of play creates no garbage build-up.
 - Set up as a WebStorm project, with shared run configurations (dev, test, soak, build, preview, typecheck) checked into the repository; esbuild for bundling; tests with Node's test runner.
-- 16 tests, including a soak test of 500 bot rounds back to back that checks every round ends on time, nothing piles up and a round's logic runs in milliseconds. Every push runs the tests and publishes to GitHub Pages.
+- 19 tests, including a soak test of 500 bot rounds back to back that checks every round ends on time, nothing piles up and a round's logic runs in milliseconds. Every push runs the tests and publishes to GitHub Pages.
 
 ## Challenges we ran into
 - Fairness at speed: peeks, decoys and double enemies had to feel fast but never impossible, so each phase has its own peek and gap timings, checked with the bot in the soak test.
